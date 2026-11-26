@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<title>TEKLİFBUL | İhtiyacına En Uygun Teklif</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#3185ff;--navy:#101a35;--bg:#f5f7fc;--text:#17213a}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{height:72px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #e9edf5}
+.logo{font-size:25px;font-weight:900;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:25px}
+nav a{color:#45516a;text-decoration:none;font-size:14px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#101a35,#1b3970);color:white;padding:75px 7% 85px}
+.hero-inner{max-width:1100px;margin:auto}
+.tag{color:#8dbaff;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(36px,6vw,59px);line-height:1.12;margin:18px 0}
+.hero p{color:#cbd7ed;line-height:1.7;max-width:540px}
+.searchbox{background:white;color:var(--text);padding:22px;border-radius:14px;margin-top:35px;max-width:850px;box-shadow:0 15px 40px #0003}
+.searchbox label{font-size:13px;font-weight:bold;display:block;margin-bottom:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #dce2ed;border-radius:8px;font:inherit;background:white;color:#17213a}
+.btn{background:var(--blue);color:white;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn:hover{filter:brightness(.94)}
+section{padding:55px 7%;max-width:1300px;margin:auto}
+.heading{font-size:27px;margin-bottom:10px}
+.sub{color:#778197;font-size:14px;margin-bottom:27px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.category{background:white;border:1px solid #e8ecf3;border-radius:12px;padding:22px 15px;cursor:pointer;text-align:center;transition:.2s}
+.category:hover{border-color:var(--blue);transform:translateY(-3px)}
+.category .emoji{font-size:30px;display:block;margin-bottom:12px}
+.category strong{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:white;border:1px solid #e8ecf3;padding:25px;border-radius:12px}
+.step b{display:block;margin:14px 0 8px}
+.step p{color:#778197;font-size:14px;line-height:1.6}
+.number{background:#eaf2ff;color:var(--blue);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:bold}
+.cta{background:#eaf2ff;border-radius:18px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+footer{background:#101a35;color:#aebbd2;padding:35px 7%;text-align:center;font-size:13px;line-height:2}
+footer strong{color:white;font-size:22px}
+.modal{display:none;position:fixed;inset:0;background:#071126bb;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modalbox{background:white;border-radius:15px;padding:25px;width:min(100%,520px);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:#eef1f7;border-radius:50%;width:35px;height:35px;font-size:21px;cursor:pointer}
+.formgroup{margin-bottom:14px}
+.formgroup label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.formgroup textarea{min-height:100px;resize:vertical}
+.notice{background:#fff6df;color:#74540a;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:12px}
+@media(max-width:750px){
+ header{padding:0 5%;height:64px}nav{gap:12px}nav a{font-size:11px}
+ .hero{padding:55px 5% 65px}
+ section{padding:40px 5%}
+ .fields{grid-template-columns:1fr}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr}
+ .cta{display:block}.cta button{margin-top:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">TEKLİF<span>BUL</span></div>
+ <nav>
+  <a href="#kategoriler">Kategoriler</a>
+  <a href="#nasil">Nasıl Çalışır?</a>
+  <a href="#isletme">İşletmeler</a>
+ </nav>
+</header>
+
+<main>
+<div class="hero">
+ <div class="hero-inner">
+  <div class="tag">YENİ NESİL TEKLİF PLATFORMU</div>
+  <h1>İhtiyacını anlat.<br>Teklifleri karşılaştır.</h1>
+  <p>Aradığın hizmeti bulmak artık çok kolay. Talebini oluştur, işletmelerden teklif al ve sana en uygun seçeneği değerlendir.</p>
+  <div class="searchbox">
+   <label>Hangi hizmete ihtiyacın var?</label>
+   <div class="fields">
+    <input id="service" placeholder="Örn. Ev taşıma, boya...">
+    <input id="city" placeholder="Şehir / İlçe">
+    <button class="btn" onclick="openRequest()">Teklif Bul →</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section id="kategoriler">
+ <h2 class="heading">Hizmet kategorileri</h2>
+ <p class="sub">İhtiyacına uygun hizmet alanını seç.</p>
+ <div class="categories">
+  <div class="category" onclick="choose('Nakliyat')"><span class="emoji">🚚</span><strong>Nakliyat</strong></div>
+  <div class="category" onclick="choose('Tamirat')"><span class="emoji">🔧</span><strong>Tamirat</strong></div>
+  <div class="category" onclick="choose('Temizlik')"><span class="emoji">🧹</span><strong>Temizlik</strong></div>
+  <div class="category" onclick="choose('Tadilat')"><span class="emoji">🏠</span><strong>Tadilat</strong></div>
+  <div class="category" onclick="choose('Tasarım')"><span class="emoji">🎨</span><strong>Tasarım</strong></div>
+  <div class="category" onclick="choose('Teknoloji')"><span class="emoji">💻</span><strong>Teknoloji</strong></div>
+  <div class="category" onclick="choose('Otomotiv')"><span class="emoji">🚗</span><strong>Otomotiv</strong></div>
+  <div class="category" onclick="choose('Fotoğrafçılık')"><span class="emoji">📸</span><strong>Fotoğrafçılık</strong></div>
+  <div class="category" onclick="choose('Bahçe işleri')"><span class="emoji">🌿</span><strong>Bahçe işleri</strong></div>
+  <div class="category" onclick="choose('Diğer')"><span class="emoji">＋</span><strong>Diğer</strong></div>
+ </div>
+</section>
+
+<section id="nasil">
+ <h2 class="heading">TEKLİFBUL nasıl çalışır?</h2>
+ <p class="sub">Üç kolay adımda ihtiyacına uygun teklifi bul.</p>
+ <div class="steps">
+  <div class="step"><div class="number">01</div><b>Talebini oluştur</b><p>Aradığın hizmeti ve ihtiyacının ayrıntılarını bize anlat.</p></div>
+  <div class="step"><div class="number">02</div><b>Teklifleri al</b><p>Uygun işletmeler talebini inceleyerek sana fiyat teklifi sunsun.</p></div>
+  <div class="step"><div class="number">03</div><b>Karşılaştır ve seç</b><p>Fiyatları ve hizmet detaylarını değerlendirerek kararını ver.</p></div>
+ </div>
+</section>
+
+<section id="isletme">
+ <div class="cta">
+  <div><h2 class="heading">İşletmeni büyütmeye hazır mısın?</h2><p class="sub" style="margin:8px 0 0">TEKLİFBUL ile yeni müşterilere ulaş.</p></div>
+  <button class="btn" onclick="openBusiness()">İşletme başvurusu →</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>TEKLİF<span style="color:#3185ff">BUL</span></strong><br>
+ İhtiyacını anlat. Teklifleri karşılaştır.<br>
+ © 2026 TEKLİFBUL
+</footer>
+
+<div class="modal" id="requestModal" onclick="outside(event)">
+ <div class="modalbox">
+  <div class="modalhead"><h2>Hizmet talebi oluştur</h2><button class="close" onclick="closeModals()">×</button></div>
+  <form onsubmit="submitRequest(event)">
+   <div class="formgroup"><label>Hizmet kategorisi</label><select id="category" required><option value="">Kategori seç</option><option>Nakliyat</option><option>Tamirat</option><option>Temizlik</option><option>Tadilat</option><option>Tasarım</option><option>Teknoloji</option><option>Otomotiv</option><option>Fotoğrafçılık</option><option>Bahçe işleri</option><option>Diğer</option></select></div>
+   <div class="formgroup"><label>Şehir / İlçe</label><input id="requestCity" required placeholder="Örn. Konya / Selçuklu"></div>
+   <div class="formgroup"><label>İhtiyacını açıkla</label><textarea id="details" required placeholder="Nasıl bir hizmet istiyorsun?"></textarea></div>
+   <div class="formgroup"><label>Adın</label><input id="customer" required placeholder="Ad soyad"></div>
+   <div class="formgroup"><label>Telefon veya e-posta</label><input id="contact" required placeholder="İletişim bilgin"></div>
+   <button class="btn" style="width:100%">Talebi gönder</button>
+   <div class="notice">Bu ilk demo sürümüdür. Form bilgileri henüz bir sunucuya gönderilmez.</div>
+  </form>
+ </div>
+</div>
+
+<div class="modal" id="businessModal" onclick="outside(event)">
+ <div class="modalbox">
+  <div class="modalhead"><h2>İşletme başvurusu</h2><button class="close" onclick="closeModals()">×</button></div>
+  <form onsubmit="submitBusiness(event)">
+   <div class="formgroup"><label>İşletme adı</label><input required placeholder="İşletmenizin adı"></div>
+   <div class="formgroup"><label>Hizmet alanı</label><input required placeholder="Örn. Nakliyat"></div>
+   <div class="formgroup"><label>Şehir</label><input required placeholder="Şehir"></div>
+   <div class="formgroup"><label>Telefon / E-posta</label><input required placeholder="İletişim bilgisi"></div>
+   <button class="btn" style="width:100%">Başvuruyu gönder</button>
+   <div class="notice">Bu ilk demo sürümüdür. Başvurular henüz kaydedilmez.</div>
+  </form>
+ </div>
+</div>
+
+<script>
+const requestModal=document.getElementById("requestModal");
+const businessModal=document.getElementById("businessModal");
+
+function openRequest(){
+ requestModal.classList.add("open");
+}
+function openBusiness(){
+ businessModal.classList.add("open");
+}
+function closeModals(){
+ requestModal.classList.remove("open");
+ businessModal.classList.remove("open");
+}
+function outside(e){
+ if(e.target.classList.contains("modal")) closeModals();
+}
+function choose(name){
+ document.getElementById("category").value=name;
+ openRequest();
+}
+function submitRequest(e){
+ e.preventDefault();
+ alert("Talep formu hazır! Gerçek gönderim için sunucu bağlantısını kuracağız.");
+ e.target.reset();
+ closeModals();
+}
+function submitBusiness(e){
+ e.preventDefault();
+ alert("İşletme başvurusu formu hazır! Gerçek kayıt sistemini sonraki aşamada kuracağız.");
+ e.target.reset();
+ closeModals();
+}
+</script>
+</body>
+</html>
